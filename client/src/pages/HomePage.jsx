@@ -8,7 +8,8 @@ import Logo from '../components/common/Logo';
 import Button from '../components/common/Button';
 import Alert from '../components/common/Alert';
 import EmptyState from '../components/common/EmptyState';
-import Spinner, { PageLoader } from '../components/common/Spinner';
+import WakingUp from '../components/common/WakingUp';
+import { PageLoader } from '../components/common/Spinner';
 import StoryCard from '../components/feed/StoryCard';
 import ReelViewer from '../components/feed/ReelViewer';
 import { formatINR } from '../utils/format';
@@ -40,7 +41,7 @@ export default function HomePage() {
   const [cached] = useState(readCachedFeed);
   const { data, error, loading, setData, reload } = useFetch(() => publicApi.feed(), [user?.id], {
     initialData: cached,
-    retryFor: 90_000,
+    retryFor: 120_000,
   });
   const [slow, setSlow] = useState(false);
 
@@ -56,7 +57,7 @@ export default function HomePage() {
   // First visit while the server is waking up: after a few seconds, say so instead of a bare spinner.
   useEffect(() => {
     if (!loading || data) return undefined;
-    const t = setTimeout(() => setSlow(true), 3000);
+    const t = setTimeout(() => setSlow(true), 2500);
     return () => clearTimeout(t);
   }, [loading, data]);
   const [welcome, setWelcome] = useState(() => sessionStorage.getItem('littlelearners_welcome') === '1');
@@ -104,22 +105,9 @@ export default function HomePage() {
   }, [location.state, navigate]);
 
   if (loading && !data) {
-    if (!slow) return <PageLoader />;
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-6 text-center text-primary-700">
-        <Spinner className="h-8 w-8" />
-        <p className="text-sm text-ink/60">Loading stories… this can take up to a minute the first time.</p>
-      </div>
-    );
+    return slow ? <WakingUp /> : <PageLoader />;
   }
-  if (error && !data) {
-    return (
-      <div className="container-page py-20">
-        <Alert>Could not load the stories: {error}</Alert>
-        <Button className="mt-4" onClick={reload}>Try again</Button>
-      </div>
-    );
-  }
+  if (error && !data) return <WakingUp failed onRetry={reload} />;
 
   const { settings, categories } = data;
 

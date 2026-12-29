@@ -29,7 +29,7 @@ export function useFetch(loader, deps = [], { initialData = null, retryFor = 0 }
         break;
       } catch (err) {
         if (!retryable(err) || Date.now() + delay > giveUpAt) {
-          setError(err.message === 'Failed to fetch' ? 'The server is not reachable right now.' : err.message);
+          setError(err.message);
           break;
         }
         await wait(delay);

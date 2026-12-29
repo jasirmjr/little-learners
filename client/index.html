@@ -8,6 +8,15 @@
     <meta name="description" content="Fun animated learning stories for LKG and UKG kids: alphabets, numbers, colours, shapes, animals and good habits. Lifetime access for families and schools." />
     <!-- Open the connection to the API server early, while the page's JavaScript is still loading -->
     <link rel="preconnect" href="https://little-learners-api.onrender.com" crossorigin />
+    <!-- Wake the API server right away (the free server sleeps after 15 quiet minutes and takes up to a
+         minute to start). Runs before the app's JavaScript loads, so the wait starts as early as possible. -->
+    <script>
+      (function () {
+        var api = '%VITE_API_URL%';
+        if (api.charAt(0) === '%') api = '';
+        try { fetch(api.replace(/\/$/, '') + '/api/health', { mode: 'cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

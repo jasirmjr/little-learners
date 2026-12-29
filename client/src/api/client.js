@@ -2,6 +2,8 @@
 export const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const TOKEN_KEY = 'noor_token';
 
+export const WAKING_MESSAGE = 'Our server is waking up. Please try again in a few seconds.';
+
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
   set: (token) => localStorage.setItem(TOKEN_KEY, token),
@@ -31,11 +33,18 @@ export async function request(path, { method = 'GET', body, formData } = {}) {
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-  const res = await fetch(`${API_ORIGIN}/api${path}`, {
-    method,
-    headers,
-    body: formData || (body !== undefined ? JSON.stringify(body) : undefined),
-  });
+  let res;
+  try {
+    res = await fetch(`${API_ORIGIN}/api${path}`, {
+      method,
+      headers,
+      body: formData || (body !== undefined ? JSON.stringify(body) : undefined),
+    });
+  } catch {
+    // No answer at all (the free server is waking up, or the phone is offline). Browsers word this
+    // differently ("Failed to fetch", "Load failed"...), so give one friendly message. No status = retryable.
+    throw new Error(WAKING_MESSAGE);
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -64,7 +73,7 @@ export function upload(path, { method = 'POST', formData, onProgress }) {
       if (xhr.status >= 200 && xhr.status < 300) resolve(data);
       else reject(new Error(data.message || `Upload failed (${xhr.status})`));
     };
-    xhr.onerror = () => reject(new Error('Network error during upload'));
+    xhr.onerror = () => reject(new Error('Upload could not reach the server. Check your internet and try again.'));
     xhr.send(formData);
   });
 }

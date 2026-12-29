@@ -54,3 +54,7 @@ desktop.ini
 # ---- Video-making projects (not part of the website) ----
 mappila-kathakal/
 pretha-kathakal/
+
+# ---- Source and compressed videos (uploaded to R2, never part of the site) ----
+videos-original/
+videos-compressed/
