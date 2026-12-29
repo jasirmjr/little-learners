@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../components/common/Logo';
 import Button from '../components/common/Button';
 import Alert from '../components/common/Alert';
-import { Lantern, StarDivider } from '../components/common/Decor';
+import { Balloon, StarDivider } from '../components/common/Decor';
 import { homePathFor, useAuth } from '../context/AuthContext';
 import { useCheckout } from '../context/CheckoutContext';
 
@@ -39,15 +39,16 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen min-h-[100dvh] md:grid-cols-2">
-      <div className="pattern-islamic relative hidden items-center justify-center overflow-hidden bg-primary-900 md:flex">
-        <div className="absolute top-0 left-10 flex gap-8">
-          <Lantern />
-          <Lantern className="h-20 w-8" />
+      <div className="pattern-fun relative hidden items-center justify-center overflow-hidden bg-primary-900 md:flex">
+        <div className="absolute top-8 left-10 flex gap-6">
+          <Balloon />
+          <Balloon className="h-24 w-12" color="#ffc61a" delay="0.8s" />
+          <Balloon className="h-28 w-14" color="#38bdf8" delay="1.6s" />
         </div>
         <div className="max-w-sm px-8 text-center text-white">
-          <p className="text-2xl text-gold-300">بِسْمِ ٱللَّٰهِ</p>
+          <p className="font-heading text-2xl font-bold text-gold-300">A · B · C · 1 · 2 · 3</p>
           <h2 className="mt-4 text-3xl font-bold text-white">Welcome back</h2>
-          <p className="mt-3 text-white/70">Continue your child's journey through the beautiful stories of Islam.</p>
+          <p className="mt-3 text-white/70">Continue your little one's fun learning adventure: colours, numbers, animals and more!</p>
         </div>
       </div>
 

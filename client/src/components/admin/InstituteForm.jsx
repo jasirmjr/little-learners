@@ -47,7 +47,7 @@ export default function InstituteForm({ institute, defaultPrice, onSaved, onCanc
   return (
     <form onSubmit={submit} className="space-y-4">
       <div>
-        <label className="label">Madrasa / institute name *</label>
+        <label className="label">School / play-school name *</label>
         <input className="input" value={form.name} onChange={set('name')} onBlur={suggestCode} required />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

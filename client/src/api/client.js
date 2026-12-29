@@ -9,7 +9,7 @@ export const tokenStore = {
 };
 
 /** Anonymous id for this browser, so visitors can like and comment without an account. */
-const DEVICE_KEY = 'fudhras_device';
+const DEVICE_KEY = 'littlelearners_device';
 export function deviceId() {
   let id = localStorage.getItem(DEVICE_KEY);
   if (!id) {

@@ -71,7 +71,7 @@ export default function VideoForm({ video, categories, defaultCategory, onSaved,
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">
           <label className="label">Story title *</label>
-          <input className="input" value={form.title} onChange={set('title')} placeholder="e.g. Prophet Yunus and the Whale" required />
+          <input className="input" value={form.title} onChange={set('title')} placeholder="e.g. A for Apple, B for Ball" required />
         </div>
         <div>
           <label className="label">Category *</label>

@@ -22,13 +22,13 @@ export default function DashboardPage() {
     <div className="space-y-8">
       {params.get('welcome') && (
         <Alert type="success">
-          Payment successful, JazakAllahu khairan! You now have lifetime access. Log in any time with {user.email}.
+          Payment successful, thank you! You now have lifetime access. Log in any time with {user.email}.
         </Alert>
       )}
 
-      <section className="pattern-islamic flex flex-col justify-between gap-5 rounded-3xl bg-primary-900 p-5 text-white sm:gap-6 sm:flex-row sm:items-center sm:p-8">
+      <section className="pattern-fun flex flex-col justify-between gap-5 rounded-3xl bg-primary-900 p-5 text-white sm:gap-6 sm:flex-row sm:items-center sm:p-8">
         <div>
-          <p className="text-sm text-gold-300">Assalamu Alaikum,</p>
+          <p className="text-sm text-gold-300">Hello,</p>
           <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">{user.name}</h1>
           <p className="mt-1 text-sm text-white/65">Choose a collection and start watching.</p>
         </div>
@@ -61,7 +61,7 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : (
-          <EmptyState title="Stories are on the way" text="New collections will appear here soon, in sha Allah." />
+          <EmptyState title="Stories are on the way" text="New collections will appear here soon!" />
         )}
       </section>
     </div>

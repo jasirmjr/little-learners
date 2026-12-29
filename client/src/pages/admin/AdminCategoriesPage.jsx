@@ -74,7 +74,7 @@ export default function AdminCategoriesPage() {
         <EmptyState
           icon="folder"
           title="No categories yet"
-          text="Create your first collection, e.g. Stories of the Prophets."
+          text="Create your first collection, e.g. Alphabet Adventures or Fun with Numbers."
           action={<Button onClick={() => setEditing({})}>New category</Button>}
         />
       )}

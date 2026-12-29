@@ -1,15 +1,12 @@
-// Decorative Islamic elements (pure SVG, no images needed).
+// Playful decorations (pure SVG, no images needed).
 
-export function Lantern({ className = 'h-28 w-10', delay = '0s' }) {
+export function Balloon({ className = 'h-28 w-14', color = '#ff5fa2', delay = '0s' }) {
   return (
-    <svg viewBox="0 0 40 120" className={className} style={{ animationDelay: delay }} aria-hidden="true">
-      <line x1="20" y1="0" x2="20" y2="40" stroke="#d4a945" strokeWidth="1" />
-      <path d="M14 40h12l3 6H11z" fill="#d4a945" />
-      <path d="M11 46h18l4 30-4 18H11l-4-18z" fill="#d4a945" fillOpacity="0.18" stroke="#d4a945" strokeWidth="1.5" />
-      <path d="M20 46v48M9 72h22" stroke="#d4a945" strokeWidth="1" strokeOpacity="0.6" />
-      <ellipse cx="20" cy="70" rx="4" ry="7" fill="#f1d896" />
-      <path d="M11 94h18l-3 6H14z" fill="#d4a945" />
-      <circle cx="20" cy="104" r="2" fill="#d4a945" />
+    <svg viewBox="0 0 50 120" className={`bob ${className}`} style={{ animationDelay: delay }} aria-hidden="true">
+      <ellipse cx="25" cy="30" rx="20" ry="25" fill={color} />
+      <ellipse cx="17" cy="20" rx="5" ry="8" fill="#fff" fillOpacity="0.45" />
+      <path d="M21 55h8l-4 6z" fill={color} />
+      <path d="M25 61q-6 14 2 26t-2 30" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" fill="none" />
     </svg>
   );
 }
@@ -17,11 +14,13 @@ export function Lantern({ className = 'h-28 w-10', delay = '0s' }) {
 export function StarDivider({ className = '' }) {
   return (
     <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
-      <span className="h-px w-12 bg-gold-400/60" />
-      <svg viewBox="0 0 24 24" className="h-4 w-4 text-gold-400">
-        <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="currentColor" />
+      <span className="h-2 w-2 rounded-full bg-candy-pink" />
+      <span className="h-2 w-2 rounded-full bg-candy-sky" />
+      <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold-400">
+        <path d="M12 2l3 6.2 6.8 1-4.9 4.8 1.2 6.8L12 17.6l-6.1 3.2 1.2-6.8L2.2 9.2l6.8-1z" fill="currentColor" />
       </svg>
-      <span className="h-px w-12 bg-gold-400/60" />
+      <span className="h-2 w-2 rounded-full bg-candy-mint" />
+      <span className="h-2 w-2 rounded-full bg-candy-orange" />
     </div>
   );
 }

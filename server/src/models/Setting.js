@@ -5,8 +5,8 @@ import { config } from '../config/env.js';
 const settingSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'site', unique: true },
-    siteName: { type: String, default: 'Fudhras' },
-    tagline: { type: String, default: 'Islamic cartoon stories for little hearts' },
+    siteName: { type: String, default: 'Little Learners' },
+    tagline: { type: String, default: 'Fun learning stories for LKG & UKG kids' },
     price: { type: Number, default: config.defaultPrice, min: 1 }, // default lifetime price in INR
     supportWhatsapp: { type: String, default: '' },
   },

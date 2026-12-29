@@ -21,7 +21,7 @@ function CopyLinkButton({ code }) {
     setTimeout(() => setCopied(false), 1500);
   };
   return (
-    <Button size="sm" variant="ghost" onClick={copy} title="Copy the signup link for this madrasa">
+    <Button size="sm" variant="ghost" onClick={copy} title="Copy the signup link for this school">
       <Icon name={copied ? 'check' : 'copy'} className="h-3.5 w-3.5" /> {copied ? 'Copied' : 'Link'}
     </Button>
   );
@@ -48,7 +48,7 @@ export default function AdminInstitutesPage() {
     <div>
       <PageHeader
         title="Institutes"
-        text="Give each madrasa its own code and custom price. Share the link: the price applies automatically."
+        text="Give each school its own code and custom price. Share the link: the price applies automatically."
         actions={<Button onClick={() => setEditing({})}><Icon name="plus" className="h-4 w-4" /> Add institute</Button>}
       />
       <Alert className="mb-4">{error || actionError}</Alert>
@@ -58,7 +58,7 @@ export default function AdminInstitutesPage() {
       ) : (
         <DataTable
           rows={data.institutes}
-          empty="No institutes yet. Add the first madrasa you're partnering with."
+          empty="No institutes yet. Add the first school you're partnering with."
           columns={[
             {
               key: 'name',

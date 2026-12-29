@@ -21,7 +21,7 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false);
 
   const sidebar = (
-    <aside className="pattern-islamic flex h-full w-64 max-w-[82vw] flex-col bg-primary-950 px-4 py-5 text-white">
+    <aside className="pattern-fun flex h-full w-64 max-w-[82vw] flex-col bg-primary-950 px-4 py-5 text-white">
       <div className="flex items-center justify-between px-2">
         <Logo to="/admin" light />
         <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-white/70 hover:bg-white/10 lg:hidden" aria-label="Close menu">

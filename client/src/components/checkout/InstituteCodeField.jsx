@@ -3,7 +3,7 @@ import { publicApi } from '../../api/services';
 import Icon from '../common/Icon';
 import { formatINR } from '../../utils/format';
 
-/** Lets a madrasa student enter their institute code to get the institute's special price. */
+/** Lets a school student enter their institute code to get the institute's special price. */
 export default function InstituteCodeField({ code, onApplied }) {
   const [input, setInput] = useState(code || '');
   const [institute, setInstitute] = useState(null);
@@ -60,7 +60,7 @@ export default function InstituteCodeField({ code, onApplied }) {
   return (
     <div>
       <label className="label">
-        Madrasa / institute code <span className="font-normal text-ink/40">(optional)</span>
+        School code <span className="font-normal text-ink/40">(optional)</span>
       </label>
       <div className="flex gap-2">
         <input

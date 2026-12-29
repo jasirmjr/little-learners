@@ -40,7 +40,7 @@ export default function CheckoutModal({ open, onClose }) {
     setDemoOrder(null);
     onClose();
     // Stay on the story they were watching (it now plays in full); otherwise go to the stories.
-    sessionStorage.setItem('fudhras_welcome', '1');
+    sessionStorage.setItem('littlelearners_welcome', '1');
     const onStories = location.pathname === '/' || location.pathname.startsWith('/story/');
     if (!onStories) navigate('/');
   };
@@ -81,7 +81,7 @@ export default function CheckoutModal({ open, onClose }) {
     return (
       <Modal open={open} onClose={busy ? undefined : () => setDemoOrder(null)} title="Demo payment">
         <div className="space-y-5 text-center">
-          <div className="pattern-islamic rounded-2xl bg-primary-900 px-5 py-6 text-white">
+          <div className="pattern-fun rounded-2xl bg-primary-900 px-5 py-6 text-white">
             <p className="text-xs text-white/60">Amount</p>
             <p className="font-heading text-3xl font-bold text-gold-300">{formatINR(demoOrder.amount / 100)}</p>
             <p className="mt-1 text-xs text-white/60">{demoOrder.prefill.email}</p>

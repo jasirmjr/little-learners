@@ -52,7 +52,7 @@ export default function CategoryForm({ category, onSaved, onCancel }) {
     <form onSubmit={submit} className="space-y-4">
       <div>
         <label className="label">Category name *</label>
-        <input className="input" value={form.name} onChange={set('name')} placeholder="e.g. Stories of the Prophets" required />
+        <input className="input" value={form.name} onChange={set('name')} placeholder="e.g. Alphabet Adventures" required />
       </div>
       <div>
         <label className="label">Short description</label>

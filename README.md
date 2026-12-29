@@ -1,6 +1,6 @@
-# Fudhras: Islamic story selling platform
+# Little Learners: LKG & UKG learning story platform
 
-Animated Islamic stories for children, sold as a **one-time lifetime pack** to families and madrasa students.
+Animated learning stories for LKG & UKG kids (alphabets, numbers, colours, shapes, animals, good habits), sold as a **one-time lifetime pack** to families and schools.
 
 - **Home page = the stories.** Every category is a heading with its stories in a horizontal row; each card auto-plays its **free 1-minute preview** (muted, only while on screen).
 - **Reels-style player.** Tapping a story opens a full-screen portrait player: swipe up/down between stories, tap to pause, **double-tap or ♥ to like**, **comment** (anyone, Instagram-style sheet) and **share** straight to WhatsApp.
@@ -40,10 +40,10 @@ Log in at `/login` with the admin email. You'll land on `/admin`.
 ## 3. First steps as admin
 
 1. **Settings**: set the site name, the default lifetime price and the support WhatsApp number.
-2. **Categories**: create collections (e.g. *Stories of the Prophets*). A cover image is optional.
+2. **Categories**: create collections (e.g. *Alphabet Adventures*). A cover image is optional.
 3. **Stories**: upload each story's **portrait (9:16)** file (recommended, used by the reels player) and optionally a **landscape (16:9)** one. The free 1-minute preview and a thumbnail are created automatically.
    - Stories uploaded before automatic previews: run `npm run previews` in `server/` once (`-- --all` rebuilds every preview).
-4. **Institutes**: add each madrasa with a **code** and **custom price**. Click **Link** to copy its signup link (`https://yoursite.com/?institute=CODE`) and send it to the madrasa: checkout opens with their price already applied. Students can also type the code at checkout.
+4. **Institutes**: add each school with a **code** and **custom price**. Click **Link** to copy its signup link (`https://yoursite.com/?institute=CODE`) and send it to the school: checkout opens with their price already applied. Students can also type the code at checkout.
 5. **Members / Payments**: see every member (email, phone, institute, amount, payment ID, stories watched, last login), export to CSV, disable accounts or reset passwords.
 
 ## 4. How the flows work
@@ -73,7 +73,7 @@ client/src
   context/       AuthContext, CheckoutContext
   components/    common/, layout/, landing/, video/, reviews/, checkout/, admin/
   pages/         public pages, user/ (member), admin/
-  index.css      theme colours (emerald + gold): change them here
+  index.css      theme colours (purple + sunshine yellow): change them here
 ```
 
 ## 6. Going live

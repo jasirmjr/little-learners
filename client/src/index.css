@@ -1,36 +1,43 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
-   Theme: deep emerald + Ramadan gold on warm cream.
+   Theme: bright & playful. Grape purple + sunshine yellow on a soft
+   vanilla background, with candy accents (pink, sky, mint).
+   'primary' = purple, 'gold' = sunshine yellow/orange.
    Change these values to re-colour the whole site.
 ------------------------------------------------------------------- */
 @theme {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Baloo 2', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary-50: #eef7f4;
-  --color-primary-100: #d4ebe4;
-  --color-primary-200: #a8d6c9;
-  --color-primary-300: #73b9a7;
-  --color-primary-400: #439a85;
-  --color-primary-500: #237d69;
-  --color-primary-600: #166553;
-  --color-primary-700: #115244;
-  --color-primary-800: #0e4339;
-  --color-primary-900: #0b3d36;
-  --color-primary-950: #062520;
+  --color-primary-50: #f5f0ff;
+  --color-primary-100: #ebe1ff;
+  --color-primary-200: #d8c6ff;
+  --color-primary-300: #bc9cff;
+  --color-primary-400: #9d6bff;
+  --color-primary-500: #8445f7;
+  --color-primary-600: #7230e3;
+  --color-primary-700: #5f22c2;
+  --color-primary-800: #4f1d9e;
+  --color-primary-900: #3f1a80;
+  --color-primary-950: #2a0e5c;
 
-  --color-gold-50: #fdf8ec;
-  --color-gold-100: #f9eccb;
-  --color-gold-200: #f1d896;
-  --color-gold-300: #e7c264;
-  --color-gold-400: #d4a945;
-  --color-gold-500: #b98c2c;
-  --color-gold-600: #966d22;
+  --color-gold-50: #fffbea;
+  --color-gold-100: #fff3c4;
+  --color-gold-200: #ffe68a;
+  --color-gold-300: #ffd84d;
+  --color-gold-400: #ffc61a;
+  --color-gold-500: #f5a300;
+  --color-gold-600: #d17a00;
 
-  --color-cream: #fbf7ef;
-  --color-sand: #f3ecdf;
-  --color-ink: #1d2a27;
+  --color-candy-pink: #ff5fa2;
+  --color-candy-sky: #38bdf8;
+  --color-candy-mint: #34d399;
+  --color-candy-orange: #ff8a3d;
+
+  --color-cream: #fffaf0;
+  --color-sand: #fff1d6;
+  --color-ink: #2a2344;
 }
 
 @layer base {
@@ -64,7 +71,7 @@
     @apply py-14 sm:py-20;
   }
   .card {
-    @apply rounded-2xl border border-primary-900/5 bg-white shadow-[0_1px_3px_rgba(11,61,54,0.06)];
+    @apply rounded-2xl border border-primary-900/5 bg-white shadow-[0_1px_3px_rgba(63,26,128,0.08)];
   }
   /* 16px text on phones stops iOS Safari from zooming in when a field is tapped. */
   .input {
@@ -73,18 +80,27 @@
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink/80;
   }
-  /* Mihrab (arch) shape used for thumbnails and decorations */
+  /* Soft, bubbly rounded shape used for thumbnails and decorations */
   .arch {
-    border-radius: 999px 999px 1.25rem 1.25rem;
+    border-radius: 1.75rem 1.75rem 1.75rem 0.6rem;
   }
 }
 
-/* 8-point star geometric pattern (subtle background) */
-.pattern-islamic {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d4a945' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+/* Confetti pattern: dots, stars, blocks and squiggles (subtle background) */
+.pattern-fun {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill-opacity='0.35'%3E%3Ccircle cx='10' cy='12' r='4' fill='%23ffc61a'/%3E%3Cpath d='M48 6l2.4 5.6 6 .6-4.6 4 1.4 6-5.2-3.2-5.2 3.2 1.4-6-4.6-4 6-.6z' fill='%23ff5fa2'/%3E%3Crect x='22' y='42' width='9' height='9' rx='2' transform='rotate(20 26 46)' fill='%2338bdf8'/%3E%3Ccircle cx='60' cy='52' r='3' fill='%2334d399'/%3E%3Cpath d='M6 60q5-7 10 0t10 0' stroke='%23ff5fa2' stroke-width='2.5' fill='none' stroke-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
 }
-.pattern-islamic-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%230b3d36' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+.pattern-fun-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill-opacity='0.12'%3E%3Ccircle cx='10' cy='12' r='4' fill='%238445f7'/%3E%3Cpath d='M48 6l2.4 5.6 6 .6-4.6 4 1.4 6-5.2-3.2-5.2 3.2 1.4-6-4.6-4 6-.6z' fill='%23ff5fa2'/%3E%3Crect x='22' y='42' width='9' height='9' rx='2' transform='rotate(20 26 46)' fill='%2338bdf8'/%3E%3Ccircle cx='60' cy='52' r='3' fill='%23ffc61a'/%3E%3Cpath d='M6 60q5-7 10 0t10 0' stroke='%23ff5fa2' stroke-width='2.5' fill='none' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gentle bob for floating decorations (balloons). */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+.bob {
+  animation: bob 4s ease-in-out infinite;
 }
 
 /* Double-tap like: heart pops, then floats up and fades (Instagram style). */

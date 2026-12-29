@@ -27,9 +27,9 @@ export function openRazorpay(order) {
       amount: order.amount,
       currency: order.currency,
       name: order.siteName,
-      description: 'Lifetime access to all Islamic stories',
+      description: 'Lifetime access to all learning stories',
       prefill: order.prefill,
-      theme: { color: '#0b3d36' },
+      theme: { color: '#7230e3' },
       handler: resolve,
       modal: { ondismiss: () => reject(new Error('Payment cancelled')) },
     });

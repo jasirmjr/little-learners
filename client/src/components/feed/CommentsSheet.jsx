@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { initials } from '../../utils/format';
 import { timeAgo } from '../../utils/share';
 
-const NAME_KEY = 'fudhras_name';
+const NAME_KEY = 'littlelearners_name';
 
 /** Bottom sheet with a story's comments, like Instagram. Anyone can comment; visitors give a name once. */
 export default function CommentsSheet({ story, onClose, onCountChange }) {

@@ -1,7 +1,7 @@
 /** Message sent with a shared story. Receivers of the link land on the preview-only page. */
 export function shareText(video) {
   const link = `${window.location.origin}/story/${video.id}`;
-  return `Assalamu Alaikum! Watch this beautiful Islamic story for kids: "${video.title}"\n${link}`;
+  return `Fun learning for little ones! Watch this story for LKG & UKG kids: "${video.title}"\n${link}`;
 }
 
 /** WhatsApp share link (text + link only) for a story. */

@@ -15,7 +15,7 @@ import { formatINR } from '../utils/format';
 
 // The last feed this browser loaded, so returning visitors see the stories instantly while the
 // fresh copy loads (the free server may be waking up). File links in it are valid for 24 h+.
-const FEED_CACHE = 'fudhras_feed_v1';
+const FEED_CACHE = 'littlelearners_feed_v1';
 const CACHE_MAX_AGE = 20 * 60 * 60 * 1000;
 function readCachedFeed() {
   try {
@@ -59,7 +59,7 @@ export default function HomePage() {
     const t = setTimeout(() => setSlow(true), 3000);
     return () => clearTimeout(t);
   }, [loading, data]);
-  const [welcome, setWelcome] = useState(() => sessionStorage.getItem('fudhras_welcome') === '1');
+  const [welcome, setWelcome] = useState(() => sessionStorage.getItem('littlelearners_welcome') === '1');
 
   const hasAccess = Boolean(user?.hasAccess);
 
@@ -68,7 +68,7 @@ export default function HomePage() {
   }, [data, setDefaultPrice]);
 
   useEffect(() => {
-    if (welcome) sessionStorage.removeItem('fudhras_welcome');
+    if (welcome) sessionStorage.removeItem('littlelearners_welcome');
   }, [welcome]);
 
   // Arriving through an institute link opens checkout with the code applied.
@@ -151,7 +151,7 @@ export default function HomePage() {
         {welcome && (
           <div className="container-page pt-4">
             <Alert type="success">
-              JazakAllahu khairan! You now have lifetime access. Tap any story to watch it in full.
+              Yay, thank you! You now have lifetime access. Tap any story to watch it in full.
             </Alert>
           </div>
         )}
@@ -163,7 +163,7 @@ export default function HomePage() {
 
         {categories.length === 0 ? (
           <div className="container-page pt-10">
-            <EmptyState title="New stories coming soon" text="Our first stories are being prepared, in sha Allah." />
+            <EmptyState title="New stories coming soon" text="Our first stories are being prepared. Check back soon!" />
           </div>
         ) : (
           categories.map((category) => (

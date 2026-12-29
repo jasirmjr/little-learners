@@ -2,7 +2,7 @@ import Icon from './Icon';
 
 export default function EmptyState({ icon = 'video', title, text, action }) {
   return (
-    <div className="card pattern-islamic-light flex flex-col items-center px-6 py-14 text-center">
+    <div className="card pattern-fun-light flex flex-col items-center px-6 py-14 text-center">
       <div className="arch mb-4 flex h-16 w-14 items-end justify-center bg-primary-50 pb-3 text-primary-700">
         <Icon name={icon} className="h-6 w-6" />
       </div>
